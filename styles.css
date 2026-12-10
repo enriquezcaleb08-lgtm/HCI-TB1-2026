@@ -1,0 +1,634 @@
+/* ==========================================================================
+   VARIABLES Y REGLA 60-30-10
+   - 60% Principal: Blanco (#FFFFFF) y fondos muy claros (#F8FAFC)
+   - 30% Secundario: Azul institucional (#1E40AF / #1D4ED8)
+   - 10% Acento: Amarillo (#FACC15) para acciones importantes
+   ========================================================================== */
+:root {
+  --color-white: #FFFFFF;
+  --color-bg-light: #F8FAFC;
+  --color-border: #E2E8F0;
+  --color-text-main: #0F172A;
+  --color-text-muted: #475569;
+
+  /* 30% Secundario: Azul */
+  --color-blue-dark: #1E3A8A;
+  --color-blue-primary: #1D4ED8;
+  --color-blue-soft: #EFF6FF;
+
+  /* 10% Acento: Amarillo */
+  --color-yellow-accent: #FACC15;
+  --color-yellow-hover: #EAB308;
+  --color-yellow-text: #0F172A;
+
+  /* Estados */
+  --color-success-bg: #DCFCE7;
+  --color-success-text: #166534;
+  --color-warning-bg: #FEF3C7;
+  --color-warning-text: #92400E;
+  --color-danger-bg: #FEE2E2;
+  --color-danger-text: #991B1B;
+
+  /* Espaciado y bordes */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 6px 16px rgba(15, 23, 42, 0.1);
+}
+
+/* ==========================================================================
+   RESET Y BASE
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--color-white);
+  color: var(--color-text-main);
+  line-height: 1.6;
+}
+
+.container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   HEADER Y NAVEGACIÓN COMPARTIDA
+   ========================================================================== */
+.site-header {
+  background-color: var(--color-blue-dark);
+  color: var(--color-white);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow-sm);
+}
+
+.header-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 68px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--color-white);
+  text-decoration: none;
+  font-size: 1.25rem;
+}
+
+.brand-icon {
+  font-size: 1.5rem;
+}
+
+.nav-list {
+  display: flex;
+  list-style: none;
+  gap: 0.5rem;
+}
+
+.nav-link {
+  display: inline-block;
+  color: var(--color-white);
+  text-decoration: none;
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.nav-link.active {
+  background-color: var(--color-yellow-accent);
+  color: var(--color-yellow-text);
+  font-weight: 700;
+}
+
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: 2px solid var(--color-white);
+  color: var(--color-white);
+  font-size: 1.35rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   PANTALLA DE BIENVENIDA (HERO)
+   ========================================================================== */
+.hero-section {
+  background: linear-gradient(135deg, var(--color-blue-dark) 0%, var(--color-blue-primary) 100%);
+  color: var(--color-white);
+  padding: 3.5rem 0;
+}
+
+.hero-content {
+  max-width: 780px;
+}
+
+.badge-role {
+  display: inline-block;
+  background-color: rgba(255, 255, 255, 0.18);
+  color: var(--color-white);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  margin-bottom: 1rem;
+  letter-spacing: 0.03em;
+}
+
+.hero-content h1 {
+  font-size: 2.25rem;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.hero-content p {
+  font-size: 1.1rem;
+  color: #E2E8F0;
+  margin-bottom: 1.75rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+/* ==========================================================================
+   BOTONES (AMARILLO 10% PARA ACCIONES CLAVE, AZUL 30% SECUNDARIOS)
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.7rem 1.25rem;
+  font-size: 0.98rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  border: 2px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.12s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Acción importante (10% Amarillo) */
+.btn-accent {
+  background-color: var(--color-yellow-accent);
+  color: var(--color-yellow-text);
+  border-color: var(--color-yellow-accent);
+}
+
+.btn-accent:hover:not(:disabled) {
+  background-color: var(--color-yellow-hover);
+  border-color: var(--color-yellow-hover);
+}
+
+/* Acción secundaria (30% Azul) */
+.btn-secondary {
+  background-color: var(--color-blue-primary);
+  color: var(--color-white);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--color-blue-dark);
+}
+
+.btn-outline-light {
+  background-color: transparent;
+  color: var(--color-white);
+  border-color: var(--color-white);
+}
+
+.btn-outline-light:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* ==========================================================================
+   SECCIONES GENERALES (60% FONDO BLANCO)
+   ========================================================================== */
+.section-block {
+  padding: 3.5rem 0;
+  background-color: var(--color-white);
+}
+
+.section-alt {
+  background-color: var(--color-bg-light);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.section-header {
+  margin-bottom: 2rem;
+}
+
+.section-header h2 {
+  font-size: 1.75rem;
+  color: var(--color-blue-dark);
+  margin-bottom: 0.35rem;
+}
+
+.section-header p {
+  color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   BUSCADOR Y FILTROS
+   ========================================================================== */
+.search-panel {
+  background-color: var(--color-bg-light);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.search-input-group {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.form-control {
+  width: 100%;
+  padding: 0.72rem 0.95rem;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--color-text-main);
+  background-color: var(--color-white);
+  border: 1.5px solid #CBD5E1;
+  border-radius: var(--radius-sm);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--color-blue-primary);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.18);
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filter-btn {
+  background-color: var(--color-white);
+  color: var(--color-blue-dark);
+  border: 1.5px solid #CBD5E1;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--color-blue-primary);
+  background-color: var(--color-blue-soft);
+}
+
+.filter-btn.active {
+  background-color: var(--color-blue-primary);
+  color: var(--color-white);
+  border-color: var(--color-blue-primary);
+}
+
+.results-info {
+  font-size: 0.92rem;
+  color: var(--color-text-muted);
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   TARJETAS DE CATÁLOGO (LIBROS Y TESIS)
+   ========================================================================== */
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.35rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.item-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.tag-category {
+  background-color: var(--color-blue-soft);
+  color: var(--color-blue-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-sm);
+}
+
+.status-badge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+}
+
+.status-available {
+  background-color: var(--color-success-bg);
+  color: var(--color-success-text);
+}
+
+.status-reserved {
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning-text);
+}
+
+.status-borrowed {
+  background-color: var(--color-danger-bg);
+  color: var(--color-danger-text);
+}
+
+.item-title {
+  font-size: 1.12rem;
+  color: var(--color-text-main);
+  margin-bottom: 0.35rem;
+  line-height: 1.35;
+}
+
+.item-author {
+  font-size: 0.92rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.item-code {
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  margin-bottom: 1.1rem;
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 2.5rem 1rem;
+  background-color: var(--color-bg-light);
+  border: 1px dashed #CBD5E1;
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   FORMULARIOS Y RESERVA DE SALAS
+   ========================================================================== */
+.two-column-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.form-card h3,
+.card h3 {
+  color: var(--color-blue-dark);
+  margin-bottom: 0.85rem;
+  font-size: 1.25rem;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.92rem;
+  margin-bottom: 0.35rem;
+  color: var(--color-text-main);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+
+.text-muted {
+  color: var(--color-text-muted);
+  font-size: 0.92rem;
+  margin-bottom: 1rem;
+}
+
+.booking-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.booking-item {
+  background-color: var(--color-bg-light);
+  border-left: 4px solid var(--color-blue-primary);
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.booking-item strong {
+  display: block;
+  color: var(--color-text-main);
+  font-size: 0.96rem;
+}
+
+.booking-item span {
+  font-size: 0.86rem;
+  color: var(--color-text-muted);
+}
+
+.btn-cancel-small {
+  background-color: var(--color-white);
+  color: var(--color-danger-text);
+  border: 1px solid #FCA5A5;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.btn-cancel-small:hover {
+  background-color: var(--color-danger-bg);
+}
+
+/* ==========================================================================
+   PRÉSTAMOS Y RENOVACIONES
+   ========================================================================== */
+.loans-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 1.25rem;
+}
+
+.loan-card {
+  border-top: 4px solid var(--color-blue-primary);
+}
+
+.loan-due {
+  background-color: var(--color-blue-soft);
+  color: var(--color-blue-dark);
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin: 0.85rem 0 1rem;
+}
+
+/* ==========================================================================
+   NOTIFICACIÓN TOAST
+   ========================================================================== */
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  background-color: var(--color-blue-dark);
+  color: var(--color-white);
+  border-left: 5px solid var(--color-yellow-accent);
+  padding: 1rem 1.35rem;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  font-weight: 500;
+  max-width: 360px;
+  z-index: 200;
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.site-footer {
+  background-color: var(--color-blue-dark);
+  color: var(--color-white);
+  padding: 2rem 0;
+  margin-top: 2rem;
+}
+
+.footer-content {
+  text-align: center;
+}
+
+.footer-sub {
+  color: #CBD5E1;
+  font-size: 0.9rem;
+  margin-top: 0.35rem;
+}
+
+/* ==========================================================================
+   DISEÑO ADAPTABLE (CELULARES Y TABLETS)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: inline-block;
+  }
+
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    background-color: var(--color-blue-dark);
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 0.75rem 1.25rem 1rem;
+  }
+
+  .main-nav.open {
+    display: block;
+  }
+
+  .nav-list {
+    flex-direction: column;
+  }
+
+  .nav-link {
+    width: 100%;
+  }
+
+  .hero-content h1 {
+    font-size: 1.75rem;
+  }
+
+  .search-input-group,
+  .two-column-layout,
+  .form-row {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+  }
+
+  .toast {
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    max-width: none;
+  }
+}
