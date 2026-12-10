@@ -28,11 +28,6 @@ function initSharedNavigation() {
   const menuToggle = document.getElementById("menuToggle");
   const mainNav = document.getElementById("mainNav");
 
-  // Asegura compatibilidad con el nombre final "adultos.html" desde todas las vistas
-  document.querySelectorAll('a[href="adultos-mayores.html"]').forEach((link) => {
-    link.setAttribute("href", "adultos.html");
-  });
-
   if (!menuToggle || !mainNav) return;
 
   menuToggle.addEventListener("click", () => {
@@ -401,6 +396,15 @@ function initStudentPortal() {
 
     if (!student || !room || !date || !time) return;
 
+    // Prevención de errores: evitar reserva duplicada de misma sala, fecha y horario
+    const isDuplicate = roomBookings.some(
+      (b) => b.room === room && b.date === date && b.time === time
+    );
+    if (isDuplicate) {
+      showToast("Esa sala ya está reservada en la fecha y horario elegidos. Selecciona otro turno.");
+      return;
+    }
+
     roomBookings.unshift({
       id: `SALA-${Date.now()}`,
       student,
@@ -624,6 +628,15 @@ function initLibrarianPortal() {
 
     if (!title || !author || !category || !code) return;
 
+    // Prevención de errores: evitar códigos de ubicación duplicados
+    const codeExists = registeredBooks.some(
+      (b) => b.code.toLowerCase() === code.toLowerCase()
+    );
+    if (codeExists) {
+      showToast(`El código "${code}" ya pertenece a otro ejemplar registrado.`);
+      return;
+    }
+
     registeredBooks.unshift({ title, author, category, code });
     renderRegisteredBooks();
     registerForm.reset();
@@ -703,7 +716,6 @@ function initLibrarianPortal() {
    5. INTERFAZ ADULTOS MAYORES
    ========================================================================== */
 function initSeniorPortal() {
-  // Catálogo con títulos accesibles y familiares para adultos mayores
   const seniorBooks = [
     {
       id: "AM-01",
@@ -755,7 +767,6 @@ function initSeniorPortal() {
     }
   ];
 
-  // Frases simuladas para la búsqueda por voz
   const simulatedVoiceQueries = [
     { spoken: "Libros de Gabriel García Márquez", filter: "García Márquez" },
     { spoken: "Quiero un libro de cocina tradicional", filter: "Cocina" },
@@ -764,15 +775,12 @@ function initSeniorPortal() {
   ];
   let voiceIndex = 0;
 
-  // Préstamos solicitados por el adulto mayor
   const seniorRequests = [];
 
-  // Control de tamaño de letra (en porcentaje sobre 16px base)
-  let fontScale = 112; // 112% inicial (~18px)
+  let fontScale = 112;
   const minScale = 100;
   const maxScale = 148;
 
-  // Referencias al DOM
   const decreaseFontBtn = document.getElementById("decreaseFontBtn");
   const increaseFontBtn = document.getElementById("increaseFontBtn");
   const fontSizeIndicator = document.getElementById("fontSizeIndicator");
@@ -786,9 +794,6 @@ function initSeniorPortal() {
   const catalogGrid = document.getElementById("seniorCatalogGrid");
   const loansList = document.getElementById("seniorLoansList");
 
-  /* ------------------------------------------------------------------------
-     1. Controles de Tamaño de Letra y Alto Contraste
-     ------------------------------------------------------------------------ */
   function updateFontScale() {
     document.documentElement.style.fontSize = `${fontScale}%`;
     fontSizeIndicator.textContent = `${fontScale}%`;
@@ -825,9 +830,6 @@ function initSeniorPortal() {
     );
   });
 
-  /* ------------------------------------------------------------------------
-     2. Renderizado del Catálogo Amigable
-     ------------------------------------------------------------------------ */
   function renderSeniorCatalog() {
     const query = searchInput.value.trim().toLowerCase();
 
@@ -893,9 +895,6 @@ function initSeniorPortal() {
       .join("");
   }
 
-  /* ------------------------------------------------------------------------
-     3. Renderizado de Libros Solicitados
-     ------------------------------------------------------------------------ */
   function renderSeniorLoans() {
     if (seniorRequests.length === 0) {
       loansList.innerHTML = `
@@ -922,15 +921,19 @@ function initSeniorPortal() {
               Puede recogerlo en el módulo de Planta Baja o solicitar envío a domicilio. Plazo: 15 días.
             </div>
           </div>
+          <button 
+            type="button" 
+            class="btn btn-danger-outline btn-large btn-block senior-cancel-req-btn" 
+            data-id="${req.id}"
+          >
+            Cancelar Solicitud
+          </button>
         </article>
       `
       )
       .join("");
   }
 
-  /* ------------------------------------------------------------------------
-     4. Eventos de Búsqueda por Texto y Voz Simulada
-     ------------------------------------------------------------------------ */
   searchInput.addEventListener("input", () => {
     voiceStatusBox.hidden = true;
     renderSeniorCatalog();
@@ -959,9 +962,6 @@ function initSeniorPortal() {
     }, 1100);
   });
 
-  /* ------------------------------------------------------------------------
-     5. Evento para Solicitar Préstamo de un Libro
-     ------------------------------------------------------------------------ */
   catalogGrid.addEventListener("click", (e) => {
     const btn = e.target.closest(".senior-request-btn");
     if (!btn) return;
@@ -977,7 +977,27 @@ function initSeniorPortal() {
     }
   });
 
-  // Inicializar estado
+  // Autonomía y recuperación de errores: permite cancelar una solicitud realizada por equivocación
+  loansList.addEventListener("click", (e) => {
+    const btn = e.target.closest(".senior-cancel-req-btn");
+    if (!btn) return;
+
+    const bookId = btn.dataset.id;
+    const reqIndex = seniorRequests.findIndex((r) => r.id === bookId);
+
+    if (reqIndex !== -1) {
+      const canceledBook = seniorRequests.splice(reqIndex, 1)[0];
+      const originalBook = seniorBooks.find((b) => b.id === bookId);
+      if (originalBook) {
+        originalBook.status = "Disponible";
+      }
+
+      renderSeniorCatalog();
+      renderSeniorLoans();
+      showToast(`Se canceló la solicitud de "${canceledBook.title}". El libro vuelve a estar disponible.`);
+    }
+  });
+
   updateFontScale();
   renderSeniorCatalog();
   renderSeniorLoans();
