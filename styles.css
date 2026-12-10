@@ -1,7 +1,7 @@
 /* ==========================================================================
    VARIABLES Y REGLA 60-30-10
    - 60% Principal: Blanco (#FFFFFF) y fondos muy claros (#F8FAFC)
-   - 30% Secundario: Azul institucional (#1E40AF / #1D4ED8)
+   - 30% Secundario: Azul institucional (#1E3A8A / #1D4ED8)
    - 10% Acento: Amarillo (#FACC15) para acciones importantes
    ========================================================================== */
 :root {
@@ -246,8 +246,29 @@ body {
   background-color: rgba(255, 255, 255, 0.14);
 }
 
+.btn-danger-outline {
+  background-color: var(--color-white);
+  color: var(--color-danger-text);
+  border-color: #FCA5A5;
+}
+
+.btn-danger-outline:hover:not(:disabled) {
+  background-color: var(--color-danger-bg);
+}
+
+.btn-sm {
+  padding: 0.45rem 0.85rem;
+  font-size: 0.86rem;
+}
+
 .btn-block {
   width: 100%;
+}
+
+.action-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 /* ==========================================================================
@@ -350,7 +371,7 @@ body {
 }
 
 /* ==========================================================================
-   TARJETAS DE CATÁLOGO (LIBROS Y TESIS)
+   TARJETAS DE CATÁLOGO Y RESERVAS
    ========================================================================== */
 .catalog-grid {
   display: grid;
@@ -387,6 +408,7 @@ body {
 }
 
 .status-badge {
+  display: inline-block;
   font-size: 0.78rem;
   font-weight: 700;
   padding: 0.25rem 0.65rem;
@@ -438,7 +460,7 @@ body {
 }
 
 /* ==========================================================================
-   FORMULARIOS Y RESERVA DE SALAS
+   FORMULARIOS Y LISTADOS
    ========================================================================== */
 .two-column-layout {
   display: grid;
@@ -523,7 +545,54 @@ body {
 }
 
 /* ==========================================================================
-   PRÉSTAMOS Y RENOVACIONES
+   TABLAS DE GESTIÓN (BIBLIOTECARIOS)
+   ========================================================================== */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  padding: 0;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  min-width: 680px;
+}
+
+.data-table thead {
+  background-color: var(--color-blue-dark);
+  color: var(--color-white);
+}
+
+.data-table th,
+.data-table td {
+  padding: 0.95rem 1.1rem;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.94rem;
+}
+
+.data-table th {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.data-table tbody tr:hover {
+  background-color: var(--color-blue-soft);
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table-subtext {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   PRÉSTAMOS Y RENOVACIONES (ESTUDIANTES)
    ========================================================================== */
 .loans-grid {
   display: grid;
@@ -559,7 +628,7 @@ body {
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-md);
   font-weight: 500;
-  max-width: 360px;
+  max-width: 380px;
   z-index: 200;
 }
 
