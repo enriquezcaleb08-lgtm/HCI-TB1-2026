@@ -5,9 +5,14 @@
 document.addEventListener("DOMContentLoaded", () => {
   initSharedNavigation();
 
-  // Inicializa la interfaz de Estudiantes Universitarios si sus elementos están presentes
+  // 1. Interfaz de Estudiantes Universitarios
   if (document.getElementById("catalogGrid")) {
     initStudentPortal();
+  }
+
+  // 2. Interfaz de Bibliotecarios
+  if (document.getElementById("librarianPortal")) {
+    initLibrarianPortal();
   }
 });
 
@@ -48,7 +53,6 @@ function showToast(message) {
    3. INTERFAZ ESTUDIANTES UNIVERSITARIOS
    ========================================================================== */
 function initStudentPortal() {
-  // Datos simulados del catálogo universitario (Libros y Tesis)
   const catalogItems = [
     {
       id: "LIB-101",
@@ -124,7 +128,6 @@ function initStudentPortal() {
     }
   ];
 
-  // Préstamos vigentes simulados del estudiante
   const studentLoans = [
     {
       id: "PREST-01",
@@ -144,7 +147,6 @@ function initStudentPortal() {
     }
   ];
 
-  // Reservas de salas simuladas
   const roomBookings = [
     {
       id: "SALA-01",
@@ -155,11 +157,9 @@ function initStudentPortal() {
     }
   ];
 
-  // Estado de búsqueda y filtro
   let currentCategory = "Todos";
   let currentSearch = "";
 
-  // Referencias al DOM
   const catalogGrid = document.getElementById("catalogGrid");
   const resultsCount = document.getElementById("resultsCount");
   const searchInput = document.getElementById("searchInput");
@@ -170,16 +170,12 @@ function initStudentPortal() {
   const roomBookingsList = document.getElementById("roomBookingsList");
   const roomDateInput = document.getElementById("roomDate");
 
-  // Configurar fecha mínima de hoy en el selector de fecha de salas
   if (roomDateInput) {
     const today = new Date().toISOString().split("T")[0];
     roomDateInput.min = today;
     roomDateInput.value = today;
   }
 
-  /* ------------------------------------------------------------------------
-     Renderizado del Catálogo con Buscador y Filtros
-     ------------------------------------------------------------------------ */
   function renderCatalog() {
     const query = currentSearch.trim().toLowerCase();
 
@@ -243,9 +239,6 @@ function initStudentPortal() {
       .join("");
   }
 
-  /* ------------------------------------------------------------------------
-     Renderizado de Préstamos Activos y Reservas
-     ------------------------------------------------------------------------ */
   function renderLoans() {
     if (studentLoans.length === 0) {
       loansContainer.innerHTML = `
@@ -290,9 +283,6 @@ function initStudentPortal() {
       .join("");
   }
 
-  /* ------------------------------------------------------------------------
-     Renderizado de Reservas de Salas
-     ------------------------------------------------------------------------ */
   function renderRoomBookings() {
     if (roomBookings.length === 0) {
       roomBookingsList.innerHTML = `
@@ -320,9 +310,6 @@ function initStudentPortal() {
       .join("");
   }
 
-  /* ------------------------------------------------------------------------
-     Eventos del Buscador y Filtros
-     ------------------------------------------------------------------------ */
   searchInput.addEventListener("input", (e) => {
     currentSearch = e.target.value;
     renderCatalog();
@@ -347,9 +334,6 @@ function initStudentPortal() {
     });
   });
 
-  /* ------------------------------------------------------------------------
-     Evento para Reservar Material del Catálogo
-     ------------------------------------------------------------------------ */
   catalogGrid.addEventListener("click", (e) => {
     const btn = e.target.closest(".reserve-material-btn");
     if (!btn) return;
@@ -379,9 +363,6 @@ function initStudentPortal() {
     }
   });
 
-  /* ------------------------------------------------------------------------
-     Evento para Renovar Préstamo (+7 días)
-     ------------------------------------------------------------------------ */
   loansContainer.addEventListener("click", (e) => {
     const btn = e.target.closest(".renew-loan-btn");
     if (!btn) return;
@@ -400,9 +381,6 @@ function initStudentPortal() {
     }
   });
 
-  /* ------------------------------------------------------------------------
-     Eventos de Reserva y Cancelación de Salas de Estudio
-     ------------------------------------------------------------------------ */
   roomForm.addEventListener("submit", (e) => {
     e.preventDefault();
 
@@ -443,8 +421,293 @@ function initStudentPortal() {
     }
   });
 
-  // Renderizado inicial de los componentes
   renderCatalog();
   renderLoans();
   renderRoomBookings();
+}
+
+/* ==========================================================================
+   4. INTERFAZ BIBLIOTECARIOS
+   ========================================================================== */
+function initLibrarianPortal() {
+  // Libros recién registrados (simulación inicial)
+  const registeredBooks = [
+    {
+      title: "Diseño de Sistemas Digitales",
+      author: "John F. Wakerly",
+      category: "Ingeniería",
+      code: "TK7868.D5 W35"
+    },
+    {
+      title: "Macroeconomía Avanzada",
+      author: "David Romer",
+      category: "Economía",
+      code: "HB172.5 .R66"
+    }
+  ];
+
+  // Préstamos de usuarios gestionados en la tabla
+  const managedLoans = [
+    {
+      id: "P-301",
+      user: "Ana Torres",
+      userId: "20241089",
+      bookTitle: "Derecho Constitucional Contemporáneo",
+      dueDate: "2026-12-14",
+      status: "Activo"
+    },
+    {
+      id: "P-302",
+      user: "Carlos Mendoza",
+      userId: "20230412",
+      bookTitle: "Cálculo de una Variable",
+      dueDate: "2026-12-08",
+      status: "Vencido"
+    },
+    {
+      id: "P-303",
+      user: "Elena Quispe",
+      userId: "DNI-08452190",
+      bookTitle: "Cien Años de Soledad",
+      dueDate: "2026-12-19",
+      status: "Activo"
+    }
+  ];
+
+  // Reservas pendientes de aprobación o entrega
+  const pendingReservations = [
+    {
+      id: "R-501",
+      user: "Luis Fernández (20250199)",
+      itemTitle: "Fundamentos de Ingeniería de Software",
+      type: "Libro",
+      requestDate: "2026-12-10",
+      status: "Pendiente de entrega"
+    },
+    {
+      id: "R-502",
+      user: "Sofía Huamán (20240871)",
+      itemTitle: "Sala C Multimedia (Piso 2)",
+      type: "Sala de Estudio",
+      requestDate: "2026-12-10",
+      status: "Pendiente de confirmación"
+    },
+    {
+      id: "R-503",
+      user: "Jorge Vargas (DNI-07612340)",
+      itemTitle: "Historia del Perú Contemporáneo",
+      type: "Libro",
+      requestDate: "2026-12-10",
+      status: "Pendiente de entrega"
+    }
+  ];
+
+  const registerForm = document.getElementById("registerBookForm");
+  const registeredBooksList = document.getElementById("registeredBooksList");
+  const loansTableBody = document.getElementById("librarianLoansBody");
+  const reservationsGrid = document.getElementById("librarianReservationsGrid");
+
+  /* ------------------------------------------------------------------------
+     Renderizar últimos libros registrados
+     ------------------------------------------------------------------------ */
+  function renderRegisteredBooks() {
+    registeredBooksList.innerHTML = registeredBooks
+      .map(
+        (book) => `
+        <li class="booking-item">
+          <div>
+            <strong>${book.title}</strong>
+            <span>Autor: ${book.author} · Categoría: ${book.category} · Cód: ${book.code}</span>
+          </div>
+          <span class="status-badge status-available">En catálogo</span>
+        </li>
+      `
+      )
+      .join("");
+  }
+
+  /* ------------------------------------------------------------------------
+     Renderizar tabla de préstamos de usuarios
+     ------------------------------------------------------------------------ */
+  function renderLoansTable() {
+    loansTableBody.innerHTML = managedLoans
+      .map((loan) => {
+        const isReturned = loan.status === "Devuelto";
+        const statusClass =
+          loan.status === "Activo"
+            ? "status-reserved"
+            : loan.status === "Devuelto"
+            ? "status-available"
+            : "status-borrowed";
+
+        return `
+          <tr>
+            <td>
+              <strong>${loan.user}</strong>
+              <span class="table-subtext">ID: ${loan.userId}</span>
+            </td>
+            <td>${loan.bookTitle}</td>
+            <td>${loan.dueDate}</td>
+            <td><span class="status-badge ${statusClass}">${loan.status}</span></td>
+            <td>
+              <div class="action-group">
+                <button 
+                  type="button" 
+                  class="btn btn-accent btn-sm return-loan-btn" 
+                  data-id="${loan.id}"
+                  ${isReturned ? "disabled" : ""}
+                >
+                  ${isReturned ? "Devuelto" : "Registrar Devolución"}
+                </button>
+                <button 
+                  type="button" 
+                  class="btn btn-secondary btn-sm extend-loan-btn" 
+                  data-id="${loan.id}"
+                  ${isReturned ? "disabled" : ""}
+                >
+                  +7 días
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      })
+      .join("");
+  }
+
+  /* ------------------------------------------------------------------------
+     Renderizar tarjetas de administración de reservas
+     ------------------------------------------------------------------------ */
+  function renderReservations() {
+    if (pendingReservations.length === 0) {
+      reservationsGrid.innerHTML = `
+        <div class="empty-state">
+          <p><strong>No hay reservas pendientes por gestionar.</strong></p>
+          <p>Todas las solicitudes han sido atendidas.</p>
+        </div>
+      `;
+      return;
+    }
+
+    reservationsGrid.innerHTML = pendingReservations
+      .map(
+        (res) => `
+        <article class="card">
+          <div>
+            <div class="item-meta">
+              <span class="tag-category">${res.type}</span>
+              <span class="status-badge status-reserved">${res.status}</span>
+            </div>
+            <h3 class="item-title">${res.itemTitle}</h3>
+            <p class="item-author"><strong>Solicitante:</strong> ${res.user}</p>
+            <p class="item-code">Fecha de solicitud: ${res.requestDate}</p>
+          </div>
+          <div class="action-group">
+            <button type="button" class="btn btn-accent btn-sm approve-res-btn" data-id="${res.id}">
+              Aprobar y Entregar
+            </button>
+            <button type="button" class="btn btn-danger-outline btn-sm cancel-res-btn" data-id="${res.id}">
+              Cancelar
+            </button>
+          </div>
+        </article>
+      `
+      )
+      .join("");
+  }
+
+  /* ------------------------------------------------------------------------
+     Evento: Registrar nuevo libro
+     ------------------------------------------------------------------------ */
+  registerForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const title = document.getElementById("bookTitle").value.trim();
+    const author = document.getElementById("bookAuthor").value.trim();
+    const category = document.getElementById("bookCategory").value;
+    const code = document.getElementById("bookCode").value.trim();
+
+    if (!title || !author || !category || !code) return;
+
+    registeredBooks.unshift({ title, author, category, code });
+    renderRegisteredBooks();
+    registerForm.reset();
+    showToast(`Libro "${title}" registrado correctamente en el catálogo.`);
+  });
+
+  /* ------------------------------------------------------------------------
+     Eventos: Devolver o extender préstamo en tabla
+     ------------------------------------------------------------------------ */
+  loansTableBody.addEventListener("click", (e) => {
+    const returnBtn = e.target.closest(".return-loan-btn");
+    const extendBtn = e.target.closest(".extend-loan-btn");
+
+    if (returnBtn) {
+      const loan = managedLoans.find((item) => item.id === returnBtn.dataset.id);
+      if (loan && loan.status !== "Devuelto") {
+        loan.status = "Devuelto";
+        renderLoansTable();
+        showToast(`Devolución confirmada: "${loan.bookTitle}" de ${loan.user}.`);
+      }
+    }
+
+    if (extendBtn) {
+      const loan = managedLoans.find((item) => item.id === extendBtn.dataset.id);
+      if (loan && loan.status !== "Devuelto") {
+        const currentDue = new Date(loan.dueDate + "T00:00:00");
+        currentDue.setDate(currentDue.getDate() + 7);
+        loan.dueDate = currentDue.toISOString().split("T")[0];
+        loan.status = "Activo";
+        renderLoansTable();
+        showToast(`Plazo ampliado hasta el ${loan.dueDate} para ${loan.user}.`);
+      }
+    }
+  });
+
+  /* ------------------------------------------------------------------------
+     Eventos: Aprobar o cancelar reservas pendientes
+     ------------------------------------------------------------------------ */
+  reservationsGrid.addEventListener("click", (e) => {
+    const approveBtn = e.target.closest(".approve-res-btn");
+    const cancelBtn = e.target.closest(".cancel-res-btn");
+
+    if (approveBtn) {
+      const index = pendingReservations.findIndex((r) => r.id === approveBtn.dataset.id);
+      if (index !== -1) {
+        const approved = pendingReservations.splice(index, 1)[0];
+
+        // Si es un libro, se incorpora automáticamente a la tabla de préstamos activos
+        if (approved.type === "Libro") {
+          const due = new Date();
+          due.setDate(due.getDate() + 7);
+          managedLoans.unshift({
+            id: `P-${Date.now()}`,
+            user: approved.user,
+            userId: "Reserva aprobada",
+            bookTitle: approved.itemTitle,
+            dueDate: due.toISOString().split("T")[0],
+            status: "Activo"
+          });
+          renderLoansTable();
+        }
+
+        renderReservations();
+        showToast(`Reserva aprobada y entregada a ${approved.user}.`);
+      }
+    }
+
+    if (cancelBtn) {
+      const index = pendingReservations.findIndex((r) => r.id === cancelBtn.dataset.id);
+      if (index !== -1) {
+        const canceled = pendingReservations.splice(index, 1)[0];
+        renderReservations();
+        showToast(`Reserva cancelada: "${canceled.itemTitle}".`);
+      }
+    }
+  });
+
+  // Renderizado inicial de bibliotecarios
+  renderRegisteredBooks();
+  renderLoansTable();
+  renderReservations();
 }
