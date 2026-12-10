@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biblioteca Conecta | Panel de Bibliotecarios</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Menú de navegación compartido entre las tres interfaces -->
+  <header class="site-header">
+    <div class="container header-container">
+      <a href="index.html" class="brand" aria-label="Inicio Biblioteca Conecta">
+        <span class="brand-icon" aria-hidden="true">📚</span>
+        <span class="brand-text">Biblioteca <strong>Conecta</strong></span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Abrir menú de navegación">
+        ☰
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navegación de perfiles">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Estudiantes</a></li>
+          <li><a href="bibliotecarios.html" class="nav-link active" aria-current="page">Bibliotecarios</a></li>
+          <li><a href="adultos-mayores.html" class="nav-link">Adultos Mayores</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="librarianPortal">
+    <!-- Pantalla de bienvenida -->
+    <section class="hero-section">
+      <div class="container hero-content">
+        <span class="badge-role">Panel de Gestión Bibliotecaria</span>
+        <h1>Administración de Catálogo, Préstamos y Reservas</h1>
+        <p>Registra nuevos ejemplares, controla las devoluciones de los usuarios y valida las solicitudes de reserva pendientes.</p>
+        <div class="hero-actions">
+          <a href="#registro-libros" class="btn btn-accent">Registrar Nuevo Libro</a>
+          <a href="#gestion-prestamos" class="btn btn-outline-light">Gestionar Préstamos</a>
+          <a href="#gestion-reservas" class="btn btn-outline-light">Administrar Reservas</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Notificación dinámica de confirmación -->
+    <div id="toastNotification" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- Sección 1: Registro de Nuevos Libros -->
+    <section id="registro-libros" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <h2>Registro de Nuevos Materiales</h2>
+          <p>Ingresa los datos bibliográficos para incorporar un libro o tesis al catálogo.</p>
+        </div>
+
+        <div class="two-column-layout">
+          <!-- Formulario sencillo de registro -->
+          <form id="registerBookForm" class="card form-card">
+            <h3>Ficha de Ingreso</h3>
+
+            <div class="form-group">
+              <label for="bookTitle">Título del libro o tesis</label>
+              <input type="text" id="bookTitle" class="form-control" placeholder="Ej. Arquitectura de Computadoras" required>
+            </div>
+
+            <div class="form-group">
+              <label for="bookAuthor">Autor(es)</label>
+              <input type="text" id="bookAuthor" class="form-control" placeholder="Ej. Andrew S. Tanenbaum" required>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="bookCategory">Categoría académica</label>
+                <select id="bookCategory" class="form-control" required>
+                  <option value="">-- Seleccionar --</option>
+                  <option value="Ingeniería">Ingeniería</option>
+                  <option value="Ciencias de la Salud">Ciencias de la Salud</option>
+                  <option value="Derecho">Derecho</option>
+                  <option value="Economía">Economía</option>
+                  <option value="Literatura General">Literatura General</option>
+                  <option value="Tesis">Tesis</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="bookCode">Código de ubicación / ISBN</label>
+                <input type="text" id="bookCode" class="form-control" placeholder="Ej. QA76.9 .T36" required>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-accent btn-block">Registrar en el Catálogo</button>
+          </form>
+
+          <!-- Listado de últimos materiales incorporados -->
+          <div class="card">
+            <h3>Últimos Ejemplares Registrados</h3>
+            <p class="text-muted">Historial reciente de ingresos al inventario de la biblioteca.</p>
+            <ul id="registeredBooksList" class="booking-list">
+              <!-- Renderizado dinámicamente desde js/app.js -->
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 2: Tabla para Gestionar Préstamos de Usuarios -->
+    <section id="gestion-prestamos" class="section-block section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>Control de Préstamos Activos</h2>
+          <p>Supervisa los materiales prestados a los usuarios y registra su devolución o renovación.</p>
+        </div>
+
+        <div class="table-wrapper card">
+          <table class="data-table" aria-label="Tabla de gestión de préstamos">
+            <thead>
+              <tr>
+                <th>Usuario / Carné</th>
+                <th>Material Prestado</th>
+                <th>Fecha Límite</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="librarianLoansBody">
+              <!-- Filas generadas dinámicamente desde js/app.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 3: Administración de Reservas -->
+    <section id="gestion-reservas" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <h2>Administración de Reservas Pendientes</h2>
+          <p>Aprueba la entrega en módulo o cancela reservas solicitadas por los usuarios.</p>
+        </div>
+
+        <div id="librarianReservationsGrid" class="catalog-grid">
+          <!-- Tarjetas de reservas renderizadas desde js/app.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p><strong>Biblioteca Conecta</strong> — Plataforma Digital de Servicios Bibliotecarios</p>
+      <p class="footer-sub">Módulo Administrativo · Atención interna y control de circulación.</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
