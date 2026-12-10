@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biblioteca Conecta | Portal para Adultos Mayores</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="senior-portal">
+  <!-- Menú de navegación compartido entre las tres interfaces -->
+  <header class="site-header">
+    <div class="container header-container">
+      <a href="index.html" class="brand" aria-label="Inicio Biblioteca Conecta">
+        <span class="brand-icon" aria-hidden="true">📚</span>
+        <span class="brand-text">Biblioteca <strong>Conecta</strong></span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Abrir menú de navegación">
+        ☰ Menú
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navegación de perfiles">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Estudiantes</a></li>
+          <li><a href="bibliotecarios.html" class="nav-link">Bibliotecarios</a></li>
+          <li><a href="adultos.html" class="nav-link active" aria-current="page">Adultos Mayores</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="seniorPortal">
+    <!-- Barra de Accesibilidad: Tamaño de letra y Alto Contraste -->
+    <section class="a11y-toolbar" aria-label="Opciones de lectura y visualización">
+      <div class="container a11y-container">
+        <div class="a11y-label">
+          <strong>Ayuda visual:</strong> Adapta la pantalla para leer con mayor comodidad
+        </div>
+        <div class="a11y-controls">
+          <button type="button" id="decreaseFontBtn" class="btn btn-secondary btn-large" aria-label="Disminuir tamaño de letra">
+            A- Letra más chica
+          </button>
+          <span id="fontSizeIndicator" class="font-indicator" aria-live="polite">100%</span>
+          <button type="button" id="increaseFontBtn" class="btn btn-secondary btn-large" aria-label="Aumentar tamaño de letra">
+            A+ Letra más grande
+          </button>
+          <button type="button" id="toggleContrastBtn" class="btn btn-accent btn-large" aria-pressed="false">
+            Activar Alto Contraste
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pantalla de bienvenida clara y amigable -->
+    <section class="hero-section">
+      <div class="container hero-content">
+        <span class="badge-role">Espacio Amigable · Lectura Fácil</span>
+        <h1>Bienvenido a Biblioteca Conecta</h1>
+        <p>Aquí puede buscar sus libros favoritos escribiendo o usando su voz, ver si están disponibles y pedirlos prestados de manera muy sencilla.</p>
+        <div class="hero-actions">
+          <a href="#buscador-amigable" class="btn btn-accent btn-large">1. Buscar un Libro</a>
+          <a href="#guia-pasos" class="btn btn-outline-light btn-large">2. Ver Guía Paso a Paso</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Notificación grande de confirmación -->
+    <div id="toastNotification" class="toast toast-senior" role="status" aria-live="polite" hidden></div>
+
+    <!-- Sección 1: Búsqueda por Texto o Voz Simulada y Catálogo -->
+    <section id="buscador-amigable" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <h2>Busque su Libro por Texto o por Voz</h2>
+          <p>Escriba el nombre del libro o del autor en el recuadro blanco, o presione el botón amarillo para hablar.</p>
+        </div>
+
+        <div class="search-panel senior-search-panel">
+          <label for="seniorSearchInput" class="senior-input-label">
+            ¿Qué libro o autor desea buscar hoy?
+          </label>
+          <div class="senior-search-row">
+            <input 
+              type="search" 
+              id="seniorSearchInput" 
+              class="form-control form-control-large" 
+              placeholder="Ejemplo: Cien años de soledad, Isabel Allende, Cocina..."
+              autocomplete="off"
+            >
+            <button type="button" id="voiceSearchBtn" class="btn btn-accent btn-large">
+              🎙️ Buscar por Voz
+            </button>
+            <button type="button" id="seniorClearBtn" class="btn btn-secondary btn-large">
+              Mostrar Todos
+            </button>
+          </div>
+
+          <!-- Estado de escucha de voz simulada -->
+          <div id="voiceStatusBox" class="voice-status-box" role="status" aria-live="polite" hidden></div>
+        </div>
+
+        <p id="seniorResultsCount" class="results-info senior-results-info">Mostrando libros recomendados</p>
+
+        <!-- Tarjetas grandes de libros -->
+        <div id="seniorCatalogGrid" class="catalog-grid senior-grid">
+          <!-- Renderizado dinámicamente desde js/app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 2: Mis Solicitudes de Préstamo Realizadas -->
+    <section id="mis-solicitudes" class="section-block section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>Sus Libros Solicitados</h2>
+          <p>Aquí aparecen los libros que usted acaba de pedir para recoger en la biblioteca o recibir en casa.</p>
+        </div>
+
+        <div id="seniorLoansList" class="loans-grid">
+          <!-- Renderizado dinámicamente desde js/app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 3: Instrucciones Paso a Paso -->
+    <section id="guia-pasos" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <h2>¿Cómo usar la biblioteca? Guía Paso a Paso</h2>
+          <p>Siga estas tres indicaciones sencillas para encontrar y pedir cualquier libro sin dificultad.</p>
+        </div>
+
+        <div class="steps-grid">
+          <!-- Paso 1 -->
+          <article class="card step-card">
+            <div class="step-number" aria-hidden="true">Paso 1</div>
+            <h3>Buscar un libro</h3>
+            <p>Suba hasta el recuadro blanco donde dice <strong>"¿Qué libro o autor desea buscar hoy?"</strong>.</p>
+            <ul class="senior-list">
+              <li><strong>Con teclado:</strong> Escriba una palabra del título o el nombre del autor.</li>
+              <li><strong>Con voz:</strong> Presione el botón amarillo <strong>"Buscar por Voz"</strong> y el sistema buscará un libro por usted automáticamente.</li>
+            </ul>
+          </article>
+
+          <!-- Paso 2 -->
+          <article class="card step-card">
+            <div class="step-number" aria-hidden="true">Paso 2</div>
+            <h3>Consultar su disponibilidad</h3>
+            <p>Mire la etiqueta de color en la esquina superior derecha de cada libro:</p>
+            <ul class="senior-list">
+              <li><span class="status-badge status-available">Disponible</span> Significa que el libro está libre en la estantería y puede pedirlo hoy mismo.</li>
+              <li><span class="status-badge status-borrowed">Prestado</span> Significa que otra persona lo está leyendo ahora.</li>
+            </ul>
+          </article>
+
+          <!-- Paso 3 -->
+          <article class="card step-card">
+            <div class="step-number" aria-hidden="true">Paso 3</div>
+            <h3>Solicitar un préstamo</h3>
+            <p>Cuando encuentre un libro disponible que le guste:</p>
+            <ul class="senior-list">
+              <li>Presione el botón grande amarillo que dice <strong>"Solicitar Préstamo"</strong>.</li>
+              <li>Verá un aviso azul confirmando su pedido y el libro quedará guardado en <strong>"Sus Libros Solicitados"</strong>.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p><strong>Biblioteca Conecta</strong> — Atención Amigable para Adultos Mayores</p>
+      <p class="footer-sub">¿Necesita ayuda telefónica? Llame sin costo al <strong>(01) 555-0190</strong> de lunes a viernes.</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
