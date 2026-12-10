@@ -137,8 +137,8 @@ body {
   background: transparent;
   border: 2px solid var(--color-white);
   color: var(--color-white);
-  font-size: 1.35rem;
-  padding: 0.25rem 0.6rem;
+  font-size: 1.25rem;
+  padding: 0.3rem 0.7rem;
   border-radius: var(--radius-sm);
   cursor: pointer;
 }
@@ -153,7 +153,7 @@ body {
 }
 
 .hero-content {
-  max-width: 780px;
+  max-width: 820px;
 }
 
 .badge-role {
@@ -193,7 +193,7 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
+  gap: 0.45rem;
   padding: 0.7rem 1.25rem;
   font-size: 0.98rem;
   font-weight: 600;
@@ -261,6 +261,13 @@ body {
   font-size: 0.86rem;
 }
 
+.btn-large {
+  padding: 0.9rem 1.45rem;
+  font-size: 1.08rem;
+  font-weight: 700;
+  border-radius: var(--radius-md);
+}
+
 .btn-block {
   width: 100%;
 }
@@ -326,6 +333,12 @@ body {
   border: 1.5px solid #CBD5E1;
   border-radius: var(--radius-sm);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control-large {
+  padding: 0.95rem 1.15rem;
+  font-size: 1.12rem;
+  border-width: 2px;
 }
 
 .form-control:focus {
@@ -592,7 +605,7 @@ body {
 }
 
 /* ==========================================================================
-   PRÉSTAMOS Y RENOVACIONES (ESTUDIANTES)
+   PRÉSTAMOS Y RENOVACIONES
    ========================================================================== */
 .loans-grid {
   display: grid;
@@ -615,6 +628,220 @@ body {
 }
 
 /* ==========================================================================
+   INTERFAZ ADULTOS MAYORES: TIPOGRAFÍA AMPLIA, GUÍA PASO A PASO Y ACCESIBILIDAD
+   ========================================================================== */
+body.senior-portal {
+  font-size: 1.125rem; /* Base naturalmente más grande y legible */
+  line-height: 1.7;
+}
+
+.a11y-toolbar {
+  background-color: var(--color-blue-soft);
+  border-bottom: 2px solid var(--color-blue-primary);
+  padding: 1rem 0;
+}
+
+.a11y-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.a11y-label {
+  color: var(--color-blue-dark);
+  font-size: 1.05rem;
+}
+
+.a11y-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.font-indicator {
+  background-color: var(--color-white);
+  border: 2px solid var(--color-blue-primary);
+  color: var(--color-blue-dark);
+  font-weight: 700;
+  padding: 0.55rem 0.9rem;
+  border-radius: var(--radius-sm);
+  min-width: 68px;
+  text-align: center;
+}
+
+.senior-search-panel {
+  padding: 1.65rem;
+  border: 2px solid var(--color-blue-primary);
+}
+
+.senior-input-label {
+  display: block;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-blue-dark);
+  margin-bottom: 0.75rem;
+}
+
+.senior-search-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 0.75rem;
+  align-items: stretch;
+}
+
+.voice-status-box {
+  margin-top: 1rem;
+  padding: 1rem 1.2rem;
+  background-color: var(--color-blue-soft);
+  border-left: 5px solid var(--color-blue-primary);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  color: var(--color-blue-dark);
+}
+
+.senior-results-info {
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--color-blue-dark);
+}
+
+.senior-grid {
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.senior-portal .card {
+  border-width: 2px;
+  padding: 1.6rem;
+}
+
+.senior-portal .item-title {
+  font-size: 1.32rem;
+}
+
+.senior-portal .item-author,
+.senior-portal .item-code {
+  font-size: 1.05rem;
+}
+
+.senior-portal .status-badge,
+.senior-portal .tag-category {
+  font-size: 0.92rem;
+  padding: 0.35rem 0.8rem;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.step-card {
+  border-top: 6px solid var(--color-blue-primary);
+}
+
+.step-number {
+  display: inline-block;
+  background-color: var(--color-yellow-accent);
+  color: var(--color-yellow-text);
+  font-weight: 800;
+  font-size: 1.05rem;
+  padding: 0.35rem 0.95rem;
+  border-radius: 999px;
+  margin-bottom: 0.85rem;
+  width: fit-content;
+}
+
+.senior-list {
+  margin-top: 0.75rem;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+/* ==========================================================================
+   MODO ALTO CONTRASTE (ADULTOS MAYORES)
+   Mantiene la estructura Blanco / Azul / Amarillo con máximo contraste y bordes marcados
+   ========================================================================== */
+body.high-contrast {
+  background-color: #FFFFFF;
+  color: #000000;
+}
+
+body.high-contrast .site-header,
+body.high-contrast .hero-section,
+body.high-contrast .site-footer {
+  background: #001B44;
+  color: #FFFFFF;
+  border-bottom: 3px solid #FACC15;
+}
+
+body.high-contrast .section-block,
+body.high-contrast .section-alt,
+body.high-contrast .a11y-toolbar,
+body.high-contrast .search-panel,
+body.high-contrast .card,
+body.high-contrast .empty-state {
+  background-color: #FFFFFF;
+  color: #000000;
+  border: 3px solid #001B44;
+}
+
+body.high-contrast .section-header h2,
+body.high-contrast .card h3,
+body.high-contrast .item-title,
+body.high-contrast .item-author,
+body.high-contrast .item-code,
+body.high-contrast .section-header p,
+body.high-contrast .text-muted,
+body.high-contrast .a11y-label,
+body.high-contrast .senior-input-label,
+body.high-contrast .senior-results-info {
+  color: #000000;
+}
+
+body.high-contrast .form-control {
+  background-color: #FFFFFF;
+  color: #000000;
+  border: 3px solid #000000;
+}
+
+body.high-contrast .btn-accent {
+  background-color: #FACC15;
+  color: #000000;
+  border: 3px solid #000000;
+}
+
+body.high-contrast .btn-secondary {
+  background-color: #001B44;
+  color: #FFFFFF;
+  border: 3px solid #000000;
+}
+
+body.high-contrast .status-available {
+  background-color: #FFFFFF;
+  color: #004D1A;
+  border: 2px solid #004D1A;
+}
+
+body.high-contrast .status-borrowed {
+  background-color: #FFFFFF;
+  color: #8A0000;
+  border: 2px solid #8A0000;
+}
+
+body.high-contrast .loan-due,
+body.high-contrast .voice-status-box {
+  background-color: #FFFBEB;
+  color: #000000;
+  border: 2px solid #000000;
+}
+
+/* ==========================================================================
    NOTIFICACIÓN TOAST
    ========================================================================== */
 .toast {
@@ -630,6 +857,13 @@ body {
   font-weight: 500;
   max-width: 380px;
   z-index: 200;
+}
+
+.toast-senior {
+  font-size: 1.15rem;
+  max-width: 460px;
+  padding: 1.25rem 1.5rem;
+  border: 2px solid var(--color-yellow-accent);
 }
 
 /* ==========================================================================
@@ -648,7 +882,7 @@ body {
 
 .footer-sub {
   color: #CBD5E1;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   margin-top: 0.35rem;
 }
 
@@ -689,7 +923,8 @@ body {
 
   .search-input-group,
   .two-column-layout,
-  .form-row {
+  .form-row,
+  .senior-search-row {
     grid-template-columns: 1fr;
     flex-direction: column;
   }
