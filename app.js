@@ -14,14 +14,24 @@ document.addEventListener("DOMContentLoaded", () => {
   if (document.getElementById("librarianPortal")) {
     initLibrarianPortal();
   }
+
+  // 3. Interfaz de Adultos Mayores
+  if (document.getElementById("seniorPortal")) {
+    initSeniorPortal();
+  }
 });
 
 /* ==========================================================================
-   1. NAVEGACIÓN COMPARTIDA (MENÚ MÓVIL)
+   1. NAVEGACIÓN COMPARTIDA (MENÚ MÓVIL Y ENLACES ENTRE INTERFACES)
    ========================================================================== */
 function initSharedNavigation() {
   const menuToggle = document.getElementById("menuToggle");
   const mainNav = document.getElementById("mainNav");
+
+  // Asegura compatibilidad con el nombre final "adultos.html" desde todas las vistas
+  document.querySelectorAll('a[href="adultos-mayores.html"]').forEach((link) => {
+    link.setAttribute("href", "adultos.html");
+  });
 
   if (!menuToggle || !mainNav) return;
 
@@ -46,7 +56,7 @@ function showToast(message) {
   clearTimeout(toastTimeout);
   toastTimeout = setTimeout(() => {
     toast.hidden = true;
-  }, 4000);
+  }, 5000);
 }
 
 /* ==========================================================================
@@ -430,7 +440,6 @@ function initStudentPortal() {
    4. INTERFAZ BIBLIOTECARIOS
    ========================================================================== */
 function initLibrarianPortal() {
-  // Libros recién registrados (simulación inicial)
   const registeredBooks = [
     {
       title: "Diseño de Sistemas Digitales",
@@ -446,7 +455,6 @@ function initLibrarianPortal() {
     }
   ];
 
-  // Préstamos de usuarios gestionados en la tabla
   const managedLoans = [
     {
       id: "P-301",
@@ -474,7 +482,6 @@ function initLibrarianPortal() {
     }
   ];
 
-  // Reservas pendientes de aprobación o entrega
   const pendingReservations = [
     {
       id: "R-501",
@@ -507,9 +514,6 @@ function initLibrarianPortal() {
   const loansTableBody = document.getElementById("librarianLoansBody");
   const reservationsGrid = document.getElementById("librarianReservationsGrid");
 
-  /* ------------------------------------------------------------------------
-     Renderizar últimos libros registrados
-     ------------------------------------------------------------------------ */
   function renderRegisteredBooks() {
     registeredBooksList.innerHTML = registeredBooks
       .map(
@@ -526,9 +530,6 @@ function initLibrarianPortal() {
       .join("");
   }
 
-  /* ------------------------------------------------------------------------
-     Renderizar tabla de préstamos de usuarios
-     ------------------------------------------------------------------------ */
   function renderLoansTable() {
     loansTableBody.innerHTML = managedLoans
       .map((loan) => {
@@ -575,9 +576,6 @@ function initLibrarianPortal() {
       .join("");
   }
 
-  /* ------------------------------------------------------------------------
-     Renderizar tarjetas de administración de reservas
-     ------------------------------------------------------------------------ */
   function renderReservations() {
     if (pendingReservations.length === 0) {
       reservationsGrid.innerHTML = `
@@ -616,9 +614,6 @@ function initLibrarianPortal() {
       .join("");
   }
 
-  /* ------------------------------------------------------------------------
-     Evento: Registrar nuevo libro
-     ------------------------------------------------------------------------ */
   registerForm.addEventListener("submit", (e) => {
     e.preventDefault();
 
@@ -635,9 +630,6 @@ function initLibrarianPortal() {
     showToast(`Libro "${title}" registrado correctamente en el catálogo.`);
   });
 
-  /* ------------------------------------------------------------------------
-     Eventos: Devolver o extender préstamo en tabla
-     ------------------------------------------------------------------------ */
   loansTableBody.addEventListener("click", (e) => {
     const returnBtn = e.target.closest(".return-loan-btn");
     const extendBtn = e.target.closest(".extend-loan-btn");
@@ -664,9 +656,6 @@ function initLibrarianPortal() {
     }
   });
 
-  /* ------------------------------------------------------------------------
-     Eventos: Aprobar o cancelar reservas pendientes
-     ------------------------------------------------------------------------ */
   reservationsGrid.addEventListener("click", (e) => {
     const approveBtn = e.target.closest(".approve-res-btn");
     const cancelBtn = e.target.closest(".cancel-res-btn");
@@ -676,7 +665,6 @@ function initLibrarianPortal() {
       if (index !== -1) {
         const approved = pendingReservations.splice(index, 1)[0];
 
-        // Si es un libro, se incorpora automáticamente a la tabla de préstamos activos
         if (approved.type === "Libro") {
           const due = new Date();
           due.setDate(due.getDate() + 7);
@@ -706,8 +694,291 @@ function initLibrarianPortal() {
     }
   });
 
-  // Renderizado inicial de bibliotecarios
   renderRegisteredBooks();
   renderLoansTable();
   renderReservations();
+}
+
+/* ==========================================================================
+   5. INTERFAZ ADULTOS MAYORES
+   ========================================================================== */
+function initSeniorPortal() {
+  // Catálogo con títulos accesibles y familiares para adultos mayores
+  const seniorBooks = [
+    {
+      id: "AM-01",
+      title: "Cien Años de Soledad",
+      author: "Gabriel García Márquez",
+      genre: "Novela Clásica · Letra Grande",
+      location: "Estante 1 - Planta Baja (Sin escaleras)",
+      status: "Disponible"
+    },
+    {
+      id: "AM-02",
+      title: "La Casa de los Espíritus",
+      author: "Isabel Allende",
+      genre: "Novela Histórica",
+      location: "Estante 1 - Planta Baja (Sin escaleras)",
+      status: "Disponible"
+    },
+    {
+      id: "AM-03",
+      title: "Cocina Tradicional y Recetas de Casa",
+      author: "Teresa Ocampo",
+      genre: "Gastronomía y Hogar",
+      location: "Estante 2 - Planta Baja",
+      status: "Disponible"
+    },
+    {
+      id: "AM-04",
+      title: "El Amor en los Tiempos del Cólera",
+      author: "Gabriel García Márquez",
+      genre: "Romance y Literatura",
+      location: "Estante 1 - Planta Baja",
+      status: "Prestado"
+    },
+    {
+      id: "AM-05",
+      title: "Jardinería Práctica y Plantas Medicinales",
+      author: "Carlos Rivera",
+      genre: "Salud y Naturaleza",
+      location: "Estante 3 - Planta Baja",
+      status: "Disponible"
+    },
+    {
+      id: "AM-06",
+      title: "Historia y Tradiciones de Nuestra Ciudad",
+      author: "María Elena Basadre",
+      genre: "Historia y Cultura",
+      location: "Estante 2 - Planta Baja",
+      status: "Disponible"
+    }
+  ];
+
+  // Frases simuladas para la búsqueda por voz
+  const simulatedVoiceQueries = [
+    { spoken: "Libros de Gabriel García Márquez", filter: "García Márquez" },
+    { spoken: "Quiero un libro de cocina tradicional", filter: "Cocina" },
+    { spoken: "Busco La casa de los espíritus", filter: "Casa de los Espíritus" },
+    { spoken: "Libros sobre jardinería y plantas", filter: "Jardinería" }
+  ];
+  let voiceIndex = 0;
+
+  // Préstamos solicitados por el adulto mayor
+  const seniorRequests = [];
+
+  // Control de tamaño de letra (en porcentaje sobre 16px base)
+  let fontScale = 112; // 112% inicial (~18px)
+  const minScale = 100;
+  const maxScale = 148;
+
+  // Referencias al DOM
+  const decreaseFontBtn = document.getElementById("decreaseFontBtn");
+  const increaseFontBtn = document.getElementById("increaseFontBtn");
+  const fontSizeIndicator = document.getElementById("fontSizeIndicator");
+  const toggleContrastBtn = document.getElementById("toggleContrastBtn");
+
+  const searchInput = document.getElementById("seniorSearchInput");
+  const voiceSearchBtn = document.getElementById("voiceSearchBtn");
+  const clearBtn = document.getElementById("seniorClearBtn");
+  const voiceStatusBox = document.getElementById("voiceStatusBox");
+  const resultsCount = document.getElementById("seniorResultsCount");
+  const catalogGrid = document.getElementById("seniorCatalogGrid");
+  const loansList = document.getElementById("seniorLoansList");
+
+  /* ------------------------------------------------------------------------
+     1. Controles de Tamaño de Letra y Alto Contraste
+     ------------------------------------------------------------------------ */
+  function updateFontScale() {
+    document.documentElement.style.fontSize = `${fontScale}%`;
+    fontSizeIndicator.textContent = `${fontScale}%`;
+    decreaseFontBtn.disabled = fontScale <= minScale;
+    increaseFontBtn.disabled = fontScale >= maxScale;
+  }
+
+  decreaseFontBtn.addEventListener("click", () => {
+    if (fontScale > minScale) {
+      fontScale -= 12;
+      updateFontScale();
+      showToast(`Tamaño de letra ajustado al ${fontScale}%.`);
+    }
+  });
+
+  increaseFontBtn.addEventListener("click", () => {
+    if (fontScale < maxScale) {
+      fontScale += 12;
+      updateFontScale();
+      showToast(`Tamaño de letra aumentado al ${fontScale}%.`);
+    }
+  });
+
+  toggleContrastBtn.addEventListener("click", () => {
+    const isHighContrast = document.body.classList.toggle("high-contrast");
+    toggleContrastBtn.setAttribute("aria-pressed", String(isHighContrast));
+    toggleContrastBtn.textContent = isHighContrast
+      ? "Desactivar Alto Contraste"
+      : "Activar Alto Contraste";
+    showToast(
+      isHighContrast
+        ? "Modo Alto Contraste activado para una lectura más nítida."
+        : "Colores normales restaurados."
+    );
+  });
+
+  /* ------------------------------------------------------------------------
+     2. Renderizado del Catálogo Amigable
+     ------------------------------------------------------------------------ */
+  function renderSeniorCatalog() {
+    const query = searchInput.value.trim().toLowerCase();
+
+    const filtered = seniorBooks.filter(
+      (book) =>
+        book.title.toLowerCase().includes(query) ||
+        book.author.toLowerCase().includes(query) ||
+        book.genre.toLowerCase().includes(query)
+    );
+
+    resultsCount.textContent =
+      filtered.length === 1
+        ? "Se encontró 1 libro disponible para revisar:"
+        : `Se encontraron ${filtered.length} libros en el catálogo:`;
+
+    if (filtered.length === 0) {
+      catalogGrid.innerHTML = `
+        <div class="empty-state">
+          <p><strong>No encontramos ningún libro con "${searchInput.value}".</strong></p>
+          <p>Presione el botón azul "Mostrar Todos" para volver a ver la lista completa de libros.</p>
+        </div>
+      `;
+      return;
+    }
+
+    catalogGrid.innerHTML = filtered
+      .map((book) => {
+        const isAvailable = book.status === "Disponible";
+        const statusClass = isAvailable
+          ? "status-available"
+          : book.status === "Solicitado"
+          ? "status-reserved"
+          : "status-borrowed";
+
+        return `
+          <article class="card">
+            <div>
+              <div class="item-meta">
+                <span class="tag-category">${book.genre}</span>
+                <span class="status-badge ${statusClass}">${book.status}</span>
+              </div>
+              <h3 class="item-title">${book.title}</h3>
+              <p class="item-author"><strong>Autor:</strong> ${book.author}</p>
+              <p class="item-code"><strong>Ubicación:</strong> ${book.location}</p>
+            </div>
+            <button 
+              type="button" 
+              class="btn ${isAvailable ? "btn-accent" : "btn-secondary"} btn-large btn-block senior-request-btn" 
+              data-id="${book.id}"
+              ${!isAvailable ? "disabled" : ""}
+            >
+              ${
+                isAvailable
+                  ? "Solicitar Préstamo"
+                  : book.status === "Solicitado"
+                  ? "Libro Ya Solicitado"
+                  : "No Disponible Ahora"
+              }
+            </button>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  /* ------------------------------------------------------------------------
+     3. Renderizado de Libros Solicitados
+     ------------------------------------------------------------------------ */
+  function renderSeniorLoans() {
+    if (seniorRequests.length === 0) {
+      loansList.innerHTML = `
+        <div class="empty-state">
+          <p><strong>Aún no ha solicitado ningún libro.</strong></p>
+          <p>Cuando elija un libro arriba y presione "Solicitar Préstamo", aparecerá aquí.</p>
+        </div>
+      `;
+      return;
+    }
+
+    loansList.innerHTML = seniorRequests
+      .map(
+        (req) => `
+        <article class="card loan-card">
+          <div>
+            <div class="item-meta">
+              <span class="tag-category">Préstamo Confirmado</span>
+              <span class="status-badge status-available">Listo para recoger</span>
+            </div>
+            <h3 class="item-title">${req.title}</h3>
+            <p class="item-author"><strong>Autor:</strong> ${req.author}</p>
+            <div class="loan-due">
+              Puede recogerlo en el módulo de Planta Baja o solicitar envío a domicilio. Plazo: 15 días.
+            </div>
+          </div>
+        </article>
+      `
+      )
+      .join("");
+  }
+
+  /* ------------------------------------------------------------------------
+     4. Eventos de Búsqueda por Texto y Voz Simulada
+     ------------------------------------------------------------------------ */
+  searchInput.addEventListener("input", () => {
+    voiceStatusBox.hidden = true;
+    renderSeniorCatalog();
+  });
+
+  clearBtn.addEventListener("click", () => {
+    searchInput.value = "";
+    voiceStatusBox.hidden = true;
+    renderSeniorCatalog();
+    showToast("Mostrando todos los libros disponibles.");
+  });
+
+  voiceSearchBtn.addEventListener("click", () => {
+    voiceStatusBox.hidden = false;
+    voiceStatusBox.textContent = "🎙️ Escuchando su voz... Por favor espere un momento.";
+    voiceSearchBtn.disabled = true;
+
+    setTimeout(() => {
+      const sample = simulatedVoiceQueries[voiceIndex % simulatedVoiceQueries.length];
+      voiceIndex += 1;
+
+      searchInput.value = sample.filter;
+      voiceStatusBox.textContent = `✅ Usted dijo: "${sample.spoken}". Mostrando resultados abajo.`;
+      voiceSearchBtn.disabled = false;
+      renderSeniorCatalog();
+    }, 1100);
+  });
+
+  /* ------------------------------------------------------------------------
+     5. Evento para Solicitar Préstamo de un Libro
+     ------------------------------------------------------------------------ */
+  catalogGrid.addEventListener("click", (e) => {
+    const btn = e.target.closest(".senior-request-btn");
+    if (!btn) return;
+
+    const book = seniorBooks.find((b) => b.id === btn.dataset.id);
+    if (book && book.status === "Disponible") {
+      book.status = "Solicitado";
+      seniorRequests.unshift(book);
+
+      renderSeniorCatalog();
+      renderSeniorLoans();
+      showToast(`¡Listo! Ha solicitado el libro "${book.title}". Puede verlo en la sección Sus Libros Solicitados.`);
+    }
+  });
+
+  // Inicializar estado
+  updateFontScale();
+  renderSeniorCatalog();
+  renderSeniorLoans();
 }
